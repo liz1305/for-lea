@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Happy 22nd, Lea</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --lav:#b9a2e3; --deep:#5b3f8c; --soft:#f1eafc; --paper:#fffdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Nunito,sans-serif; color:#3d2d5c; line-height:1.6; overflow-x:hidden;
+    background:var(--soft) radial-gradient(#d8c9f4 1.5px, transparent 1.5px); background-size:22px 22px; }
+  h1,h2,.hand { font-family:Caveat,cursive; color:var(--deep); line-height:1.15; }
+  h1 { font-size:clamp(3rem,13vw,5rem); margin-bottom:24px; } h2 { font-size:2.6rem; margin-bottom:18px; }
+  section { max-width:760px; margin:0 auto; padding:48px 20px; text-align:center; }
+  .hidden { display:none; }
+  button { font:700 1rem Nunito,sans-serif; cursor:pointer; border:0; border-radius:30px; padding:12px 24px; background:var(--deep); color:#fff; }
+  #cover { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; }
+  .flower { width:150px; height:150px; animation:sway 4s ease-in-out infinite alternate; }
+  @keyframes sway { from{transform:rotate(-6deg)} to{transform:rotate(6deg)} }
+  .paper { background:var(--paper); padding:28px 24px; border-radius:6px; box-shadow:0 8px 24px #5b3f8c2e; position:relative; }
+  .paper::before, .card::before { content:""; position:absolute; top:-12px; left:50%; width:100px; height:26px;
+    transform:translateX(-50%) rotate(-3deg); background:#b9a2e3aa; }
+  .gallery { display:flex; flex-wrap:wrap; justify-content:center; gap:34px 24px; }
+  .card { background:#fff; padding:12px 12px 16px; width:260px; box-shadow:0 8px 20px #5b3f8c33; position:relative; rotate:-3deg; }
+  .card:nth-child(even) { rotate:3deg; }
+  .card img, .card video, .card .missing { width:100%; height:250px; object-fit:cover; display:block; }
+  .missing { display:flex !important; align-items:center; justify-content:center; background:var(--soft); padding:12px; font-size:.85rem; }
+  .card p { font:700 1.5rem Caveat,cursive; color:var(--deep); margin-top:10px; }
+  .days { font:700 4rem Caveat,cursive; color:var(--deep); }
+  .letters { display:grid; gap:14px; }
+  details { background:var(--paper); border:2px dashed var(--lav); border-radius:12px; padding:14px 18px; text-align:left; }
+  summary { cursor:pointer; font-weight:700; } details p { margin-top:10px; }
+  .cake { display:inline-block; margin-top:20px; }
+  .candles { display:flex; justify-content:center; gap:28px; }
+  .candle { width:12px; height:46px; background:repeating-linear-gradient(45deg,#fff 0 6px,var(--lav) 6px 12px); position:relative; padding:0; border-radius:3px; }
+  .candle::after { content:""; position:absolute; bottom:48px; left:-2px; width:16px; height:24px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(#fff6a8,#ff9d2e); animation:flick .3s infinite alternate; }
+  .candle.out::after { display:none; }
+  @keyframes flick { to { transform:scale(1.15,.9); } }
+  .layer { width:240px; height:90px; border-radius:14px; background:linear-gradient(#fff 0 22px,var(--lav) 22px); box-shadow:0 8px 20px #5b3f8c44; }
+  .petal { position:fixed; top:-30px; width:14px; height:22px; border-radius:50% 0 50% 0; background:var(--lav); pointer-events:none; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translate(60px,110vh) rotate(540deg); } }
+  @media (prefers-reduced-motion:reduce) { .flower,.petal,.candle::after { animation:none; } .petal { display:none; } }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <svg class="flower" viewBox="-60 -60 120 120" aria-label="purple dahlia"></svg>
+  <h1>For Lea</h1>
+  <p>Something small from far away, made just for you.</p>
+  <button id="openBtn">Open your present</button>
+</section>
+
+<main id="main" class="hidden">
+  <section>
+    <h1>Happy 22nd Birthday, Lea!</h1>
+    <div class="paper">
+      <p class="hand" style="font-size:1.8rem">Almost ten years of us.</p>
+      <p>We've grown up so much since the start, and somehow you're still the person I want to tell everything to. Thank you for the laughs, the secrets, and for staying when life got messy. I'm so proud of you for being brave enough to build a life somewhere new.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our scrapbook</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section>
+    <h2>Miles apart, still us</h2>
+    <div class="paper">
+      <div id="counter" class="hidden"><div class="days" id="days"></div><p>days since you left</p></div>
+      <p>We can't share a table or a ride home right now, and I miss that more than I say. But distance only changed where you are, not what you are to me. Until I can hug you again, keep this page close.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open when...</h2>
+    <div class="letters">
+      <details><summary>...you miss home</summary><p>Home misses you too. Call me, even if it's a weird hour. I'll tell you all the small things you've been missing.</p></details>
+      <details><summary>...you're stressed</summary><p>Breathe. Drink some water. You've made it through every hard day so far, and I believe in you with this one too.</p></details>
+      <details><summary>...you feel alone</summary><p>You're not. Someone far away is thinking about you and cheering for you, probably right now.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Make a wish</h2>
+    <p id="hint">Tap each candle to blow it out.</p>
+    <div class="cake">
+      <div class="candles"><button class="candle" aria-label="candle 1"></button><button class="candle" aria-label="candle 2"></button><button class="candle" aria-label="candle 3"></button></div>
+      <div class="layer"></div>
+    </div>
+    <div id="final" class="paper hidden" style="margin-top:30px">
+      <p class="hand" style="font-size:2rem">I hope 22 is gentle with you and gives you everything you wished for. I love you, and here's to the next ten years.</p>
+      <p class="hand" style="font-size:1.6rem">Love, Lyza</p>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== EDIT HERE =====
+// Put your files in the "media" folder. Names must match exactly (capital letters too).
+const MEMORIES = [
+  { file: "photo1.jpg", caption: "where it all started" },
+  { file: "photo2.jpg", caption: "our silly era" },
+  { file: "photo3.jpg", caption: "my favorite day" },
+  { file: "video1.mp4", caption: "press play :)" },
+];
+const MOVED_ON = ""; // the day she left, like "2025-08-20". Leave "" to hide the counter.
+// =====================
+
+const $ = s => document.querySelector(s);
+
+// dahlia: rings of pointed petals
+const svg = $(".flower");
+[[58,16,"#8e6cc7"],[47,14,"#a584d8"],[36,12,"#b9a2e3"],[25,10,"#cdbbee"],[15,8,"#e2d6f6"]].forEach(([len,n,color],ring) => {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d", `M0 0 Q ${len*.28} ${-len*.55} 0 ${-len} Q ${-len*.28} ${-len*.55} 0 0`);
+    p.setAttribute("fill", color);
+    p.setAttribute("stroke", "#7a58b5");
+    p.setAttribute("stroke-width", ".5");
+    p.setAttribute("transform", `rotate(${i*360/n + ring*11})`);
+    svg.appendChild(p);
+  }
+});
+
+MEMORIES.forEach(({file, caption}) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const isVideo = /\.(mp4|webm)$/i.test(file);
+  const el = document.createElement(isVideo ? "video" : "img");
+  if (isVideo) { el.controls = true; el.playsInline = true; el.preload = "metadata"; }
+  else el.alt = caption;
+  el.onerror = () => {
+    const box = document.createElement("div");
+    box.className = "missing";
+    box.textContent = "Add media/" + file;
+    el.replaceWith(box);
+  };
+  el.src = "media/" + file;
+  const text = document.createElement("p");
+  text.textContent = caption;
+  card.append(el, text);
+  $("#gallery").appendChild(card);
+});
+
+if (MOVED_ON) {
+  $("#days").textContent = Math.max(0, Math.floor((Date.now() - new Date(MOVED_ON)) / 86400000));
+  $("#counter").classList.remove("hidden");
+}
+
+function petals(count) {
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = 4 + Math.random() * 4 + "s";
+    p.style.animationDelay = Math.random() * 2 + "s";
+    p.onanimationend = () => p.remove();
+    document.body.appendChild(p);
+  }
+}
+
+$("#openBtn").onclick = () => {
+  $("#cover").classList.add("hidden");
+  $("#main").classList.remove("hidden");
+  window.scrollTo(0, 0);
+  petals(40);
+};
+
+document.querySelectorAll(".candle").forEach(c => c.onclick = () => {
+  c.classList.add("out");
+  if (document.querySelectorAll(".candle.out").length === 3) {
+    $("#hint").textContent = "Wish sent!";
+    $("#final").classList.remove("hidden");
+    petals(60);
+  }
+});
+</script>
+</body>
+</html>
